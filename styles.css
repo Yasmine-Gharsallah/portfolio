@@ -1841,6 +1841,22 @@ button { font: inherit; border: none; background: none; color: inherit; cursor: 
 .cert-card.is-progress { border-color: rgba(125,255,158,0.25); }
 .cert-card.is-progress .cert-date { color: var(--accent-4); }
 
+/* honeypot field (spam trap) — visually hidden */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  opacity: 0; pointer-events: none;
+}
+
+/* restricted project badge */
+.project-badge.restricted {
+  background: linear-gradient(135deg, #ff4d9d, #8a5cff);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 /* ==========  RESPONSIVE  ========== */
 @media (max-width: 560px) {
   .section { padding: 4rem 1rem; }

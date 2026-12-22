@@ -225,25 +225,63 @@ if (canvas) {
   loop();
 }
 
-/* ---------- CONTACT FORM ---------- */
-function handleContact(e) {
+/* ---------- CONTACT FORM ----------
+   Delivered via FormSubmit (https://formsubmit.co) — a free relay that
+   emails submissions straight to the inbox below. No backend needed.
+   First-time setup: send one test message, then click the one-time
+   confirmation link FormSubmit emails to that address. After that,
+   every message arrives automatically — no mailto redirect. */
+const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/Yasmine.gharsallah.intern@gmail.com';
+const CONTACT_FALLBACK = 'Yasmine.gharsallah.intern@gmail.com';
+
+async function handleContact(e) {
   e.preventDefault();
-  const note = document.getElementById('formNote');
   const form = e.target;
+  const note = document.getElementById('formNote');
+  const btn = form.querySelector('button[type="submit"]');
   const data = new FormData(form);
-  const name = data.get('name');
-  const email = data.get('email');
-  const subject = data.get('subject');
-  const message = data.get('message');
 
-  const body = encodeURIComponent(
-    `Hi Yasmine,\n\n${message}\n\n— ${name}\n${email}`
-  );
-  window.location.href = `mailto:yasmine.gharsallah@eurecom.fr?subject=${encodeURIComponent(subject)}&body=${body}`;
+  // Honeypot — silently drop bot submissions
+  if (data.get('_honey')) return false;
 
-  if (note) {
-    note.textContent = `✓ Thanks ${name.split(' ')[0]}! Opening your email client…`;
-    setTimeout(() => { note.textContent = ''; form.reset(); }, 4500);
+  const name = (data.get('name') || '').toString();
+  const payload = {
+    name,
+    email: data.get('email'),
+    subject: data.get('subject'),
+    message: data.get('message'),
+    _subject: `Portfolio contact — ${data.get('subject') || 'New message'}`,
+    _template: 'table',
+    _captcha: 'false'
+  };
+
+  const original = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span>Sending…</span>'; }
+  if (note) { note.style.color = ''; note.textContent = ''; }
+
+  try {
+    const res = await fetch(CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && (out.success === true || out.success === 'true')) {
+      if (note) {
+        note.style.color = 'var(--accent-4)';
+        note.textContent = `✓ Thanks ${name.split(' ')[0] || 'there'}! Your message was sent — I'll reply soon.`;
+      }
+      form.reset();
+    } else {
+      throw new Error('send failed');
+    }
+  } catch (err) {
+    if (note) {
+      note.style.color = 'var(--accent-3)';
+      note.innerHTML = `Couldn't send automatically — please email me directly at <a href="mailto:${CONTACT_FALLBACK}">${CONTACT_FALLBACK}</a>.`;
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = original; }
   }
   return false;
 }

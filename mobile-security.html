@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Mobile Security Challenges — restricted. Full write-ups are kept in a private repository per course academic-integrity policy. Authorized access for recruiters on request." />
+  <title>Mobile Security Challenges — Restricted · Yasmine Gharsallah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .rs-wrap { max-width: 820px; margin: 0 auto; padding: 7rem 1.5rem 5rem; }
+    .rs-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+      color: var(--accent-2); margin-bottom: 2.5rem;
+    }
+    .rs-back:hover { color: var(--accent-3); }
+    .rs-head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+    .rs-lock {
+      width: 64px; height: 64px; flex-shrink: 0;
+      border-radius: 18px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #ff4d9d, #8a5cff);
+      color: #fff; font-size: 1.6rem;
+      box-shadow: 0 20px 45px -15px rgba(255,77,157,0.6);
+    }
+    .rs-head h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.1;
+    }
+    .rs-head .rs-sub { color: var(--text-dim); font-size: 0.95rem; margin-top: 0.25rem; }
+    .rs-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem; margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .rs-panel h2 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem;
+      margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .rs-panel h2 i { color: var(--accent-2); }
+    .rs-panel p { color: var(--text-dim); line-height: 1.7; margin-bottom: 0.85rem; }
+    .rs-panel p:last-child { margin-bottom: 0; }
+    .rs-policy {
+      background: linear-gradient(135deg, rgba(255,77,157,0.1), rgba(138,92,255,0.06));
+      border-color: rgba(255,77,157,0.25);
+    }
+    .rs-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .rs-list li { display: flex; gap: 0.7rem; color: var(--text-dim); font-size: 0.95rem; line-height: 1.5; }
+    .rs-list li i { color: var(--accent-2); margin-top: 0.25rem; }
+    .rs-gate label { display: block; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+    .rs-gate-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .rs-gate input {
+      flex: 1; min-width: 200px; padding: 0.85rem 1rem;
+      background: rgba(7,7,12,0.5); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    .rs-gate input:focus { outline: none; border-color: var(--accent); }
+    .rs-gate-msg { margin-top: 0.9rem; font-size: 0.9rem; min-height: 1.2em; }
+    .rs-granted {
+      display: none; margin-top: 1.25rem; padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+    }
+    .rs-granted.show { display: block; }
+    .rs-contact { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="rs-wrap">
+    <a href="index.html" class="rs-back"><i class="fa-solid fa-arrow-left"></i> Back to portfolio</a>
+
+    <div class="rs-head">
+      <div class="rs-lock"><i class="fa-solid fa-mobile-screen-button"></i></div>
+      <div>
+        <h1>Mobile Security Challenges</h1>
+        <div class="rs-sub"><i class="fa-solid fa-lock" style="color:var(--accent-3)"></i> Restricted — authorized access only</div>
+      </div>
+    </div>
+
+    <section class="rs-panel">
+      <h2><i class="fa-solid fa-circle-info"></i> About these challenges</h2>
+      <p>A series of hands-on <strong>mobile application security</strong> challenges completed as part of my coursework — covering static and dynamic analysis, reverse engineering of mobile apps, and exploitation of common mobile vulnerabilities.</p>
+      <ul class="rs-list">
+        <li><i class="fa-solid fa-magnifying-glass"></i> Static analysis &amp; reverse engineering of mobile application packages</li>
+        <li><i class="fa-solid fa-play"></i> Dynamic analysis &amp; runtime instrumentation of running apps</li>
+        <li><i class="fa-solid fa-key"></i> Insecure storage, weak authentication &amp; data-leakage findings</li>
+        <li><i class="fa-solid fa-shield-halved"></i> Mapping issues to the OWASP Mobile Top 10 and proposing mitigations</li>
+      </ul>
+    </section>
+
+    <section class="rs-panel rs-policy">
+      <h2><i class="fa-solid fa-scale-balanced"></i> Why the solutions aren't public</h2>
+      <p>These challenges are part of a university course whose <strong>academic-integrity policy prohibits publishing solutions or write-ups online</strong>. Doing so would spoil the exercises for future students, so the detailed work is kept in a <strong>private repository</strong>.</p>
+      <p><strong>For recruiters &amp; evaluators:</strong> I'm happy to walk through the methodology and findings in an interview, or to grant read access to the private repository on request. Use the access panel below or email me directly.</p>
+    </section>
+
+    <section class="rs-panel rs-gate">
+      <h2><i class="fa-solid fa-unlock-keyhole"></i> Authorized access</h2>
+      <p style="color:var(--text-dim);font-size:0.92rem;margin-bottom:1rem;">If I've shared an access code with you, enter it below to reveal how to reach the private repository.</p>
+      <label for="codeInput">Access code</label>
+      <div class="rs-gate-row">
+        <input id="codeInput" type="password" placeholder="Enter access code" autocomplete="off" />
+        <button class="btn btn-primary" id="codeBtn" type="button"><span>Unlock</span><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <p class="rs-gate-msg" id="gateMsg"></p>
+
+      <div class="rs-granted" id="granted">
+        <p style="color:var(--text);"><i class="fa-solid fa-circle-check" style="color:var(--accent-4)"></i> <strong>Access granted.</strong> The full challenge write-ups live in a private GitHub repository. To be added as a read-only collaborator, reach out and I'll grant access to your GitHub account:</p>
+        <div class="rs-contact">
+          <a class="btn btn-primary" href="mailto:Yasmine.gharsallah.intern@gmail.com?subject=Access%20request%20—%20Mobile%20Security%20challenges"><i class="fa-solid fa-paper-plane"></i><span>Request repository access</span></a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/yasmine-gharsallah-07a3082a0/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i><span>Message on LinkedIn</span></a>
+        </div>
+      </div>
+    </section>
+
+    <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;">No access code? Email <a href="mailto:Yasmine.gharsallah.intern@gmail.com" style="color:var(--accent-2);">Yasmine.gharsallah.intern@gmail.com</a> and I'll be glad to help.</p>
+  </main>
+
+  <script>
+    /* Soft access gate. The real protection is GitHub's private-repo
+       permissions — this page never contains the solutions themselves.
+       Change the code below and share it with authorized recruiters. */
+    const ACCESS_CODE = 'YG-MOBILE-2027';
+    const input = document.getElementById('codeInput');
+    const btn = document.getElementById('codeBtn');
+    const msg = document.getElementById('gateMsg');
+    const granted = document.getElementById('granted');
+
+    function tryUnlock() {
+      const val = (input.value || '').trim();
+      if (!val) return;
+      if (val.toLowerCase() === ACCESS_CODE.toLowerCase()) {
+        granted.classList.add('show');
+        msg.style.color = 'var(--accent-4)';
+        msg.textContent = '✓ Correct code.';
+        btn.disabled = true;
+        input.disabled = true;
+      } else {
+        msg.style.color = 'var(--accent-3)';
+        msg.textContent = '✗ Incorrect code. Email me to request access.';
+      }
+    }
+    btn.addEventListener('click', tryUnlock);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlock(); });
+  </script>
+</body>
+</html>

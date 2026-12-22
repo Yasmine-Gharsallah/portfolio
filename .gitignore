@@ -2,6 +2,14 @@
 Internship_SophiaAntipolis_2026.md
 .claude/
 
+# Private application materials — keep OUT of the public site
+# (the public CV at assets/cv/CV_Yasmine_Gharsallah.pdf is intentionally NOT ignored)
+assets/cv/Cover_Letter_*
+assets/cv/Lettre_Motivation_*
+assets/cv/LM_*
+assets/cv/*Cover*Letter*
+assets/cv/*Lettre*Motivation*
+
 # OS / editor cruft
 Thumbs.db
 Desktop.ini
