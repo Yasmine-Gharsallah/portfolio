@@ -302,8 +302,10 @@ function gcEvent(path, title) {
     }
   } catch (e) { /* analytics must never break the page */ }
 }
-document.querySelectorAll('a[href*="CV_Yasmine_Gharsallah.pdf"]').forEach(a =>
-  a.addEventListener('click', () => gcEvent('cv-download', 'CV downloaded'))
+document.querySelectorAll('a[href*="CV_Yasmine_Gharsallah"]').forEach(a =>
+  a.addEventListener('click', () =>
+    gcEvent(a.getAttribute('href').includes('_FR') ? 'cv-download-fr' : 'cv-download-en', 'CV downloaded')
+  )
 );
 document.querySelectorAll('a[href="mobile-security.html"]').forEach(a =>
   a.addEventListener('click', () => gcEvent('mobile-security-open', 'Mobile Security page opened'))
