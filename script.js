@@ -271,6 +271,7 @@ async function handleContact(e) {
         note.style.color = 'var(--accent-4)';
         note.textContent = `✓ Thanks ${name.split(' ')[0] || 'there'}! Your message was sent — I'll reply soon.`;
       }
+      if (typeof gcEvent === 'function') gcEvent('contact-sent', 'Contact form sent');
       form.reset();
     } else {
       throw new Error('send failed');
@@ -289,3 +290,21 @@ async function handleContact(e) {
 /* ---------- YEAR ---------- */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ---------- ANALYTICS EVENTS (GoatCounter) ----------
+   Fires named events you can see in your private dashboard, so you know
+   when someone downloads your CV or opens the restricted page.
+   Safe no-op until GoatCounter is configured in index.html. */
+function gcEvent(path, title) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  } catch (e) { /* analytics must never break the page */ }
+}
+document.querySelectorAll('a[href*="CV_Yasmine_Gharsallah.pdf"]').forEach(a =>
+  a.addEventListener('click', () => gcEvent('cv-download', 'CV downloaded'))
+);
+document.querySelectorAll('a[href="mobile-security.html"]').forEach(a =>
+  a.addEventListener('click', () => gcEvent('mobile-security-open', 'Mobile Security page opened'))
+);
